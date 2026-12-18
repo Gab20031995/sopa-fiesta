@@ -1,0 +1,9 @@
+/* Sopa de letras (compartido entre pantalla y teléfono) */
+.sopa { position: relative; container-type: inline-size; aspect-ratio: 1; width: 100%; background: #f7f3e8; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 1.5%; }
+.sopa .cells { position: absolute; inset: 1.5%; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr); }
+.sopa .cells span { display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1c1a33;
+  font-size: calc(97cqw / var(--n) * .58); font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; line-height: 1; z-index: 2; }
+.sopa .lines { position: absolute; inset: 1.5%; width: 97%; height: 97%; z-index: 1; overflow: visible; pointer-events: none; }
+.sopa .lines line { stroke-width: .78; stroke-linecap: round; opacity: .55; }
+.sopa .lines line.preview { opacity: .45; stroke-width: .86; }
+.sopa .lines line.missed { stroke: #ff3d71; opacity: .28; stroke-dasharray: .25 .2; }

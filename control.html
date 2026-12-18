@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12142a">
+<title>Sopa Fiesta · Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+<section id="join" class="screen">
+  <h1 class="logo">SOPA <span>FIESTA</span></h1>
+  <p>Encuentra las palabras antes que los demás</p>
+  <label>Tu nombre<input id="name" maxlength="14" autocomplete="off" placeholder="Tu nombre"></label>
+  <label>Código de sala<input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+  <button id="joinbtn" class="big">Unirme</button>
+  <div id="joinstatus" class="status"></div>
+</section>
+
+<section id="wait" class="screen hidden">
+  <div id="me" class="me"></div>
+  <div id="plist" class="plist"></div>
+  <div id="leaderbox" class="hidden">
+    <div class="pick"><button data-k="mode" data-d="-1">◀</button><span id="o-mode">…</span><button data-k="mode" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="cat" data-d="-1">◀</button><span id="o-cat">…</span><button data-k="cat" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="words" data-d="-1">◀</button><span id="o-words">…</span><button data-k="words" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="diff" data-d="-1">◀</button><span id="o-diff">…</span><button data-k="diff" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="time" data-d="-1">◀</button><span id="o-time">…</span><button data-k="time" data-d="1">▶</button></div>
+    <button id="startbtn" class="big">¡Empezar!</button>
+  </div>
+  <div id="waitinfo" class="status"></div>
+  <div id="waitmsg" class="status">Esperando a que el jugador 1 empiece…</div>
+</section>
+
+<section id="play" class="hidden">
+  <div class="topbar">
+    <span id="p-cat" class="pcat"></span>
+    <span id="p-timer" class="ptimer"></span>
+  </div>
+  <div class="status-row">
+    <span id="p-count" class="mycount"></span>
+    <span id="p-rank" class="rank"></span>
+  </div>
+  <div id="p-board" class="pboard"></div>
+  <div id="p-msg" class="pmsg">Desliza el dedo sobre una palabra</div>
+  <div id="p-words" class="pwords"></div>
+  <button id="p-back" class="ghost hidden">Volver a los resultados</button>
+</section>
+
+<section id="end" class="screen hidden">
+  <h2 id="e-title"></h2>
+  <div id="e-sub" class="esub"></div>
+  <ol id="e-list" class="elist"></ol>
+  <button id="e-see" class="ghost">Ver mi tablero con las respuestas</button>
+  <div id="e-leader" class="hidden">
+    <button id="againbtn" class="big">Jugar otra vez</button>
+    <button id="lobbybtn" class="ghost">Volver a la sala</button>
+  </div>
+  <div id="e-wait" class="status">El jugador 1 decide cuándo seguir…</div>
+</section>
+
+<div id="conn" class="conn hidden">Reconectando…</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sopa Fiesta · Pantalla</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+
+<section id="lobby" class="screen">
+  <div class="panel">
+    <h1 class="logo">SOPA <span>FIESTA</span></h1>
+    <p class="tag">Sopa de letras en grupo. El primero en encontrar todas las palabras gana.</p>
+    <div class="lobby-grid">
+      <div class="join">
+        <div id="qr" class="qr"><div class="spinner"></div></div>
+        <div class="join-text">
+          <div class="step">1. Escanea el código con tu teléfono</div>
+          <div class="step small">o entra a <b id="joinurl">…</b></div>
+          <div class="step">Sala: <b id="code" class="code">····</b></div>
+          <div id="netstatus" class="netstatus">Conectando con el servidor…</div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="ptitle">Jugadores <b id="pcount">0</b> <small>(sin límite)</small></div>
+        <div id="plist" class="plist"><div class="empty">Esperando jugadores…</div></div>
+        <div class="options">
+          <label>Tablero <button id="opt-mode" class="opt"></button></label>
+          <label>Tema <button id="opt-cat" class="opt"></button></label>
+          <label>Palabras <button id="opt-words" class="opt"></button></label>
+          <label>Dificultad <button id="opt-diff" class="opt"></button></label>
+          <label>Tiempo <button id="opt-time" class="opt"></button></label>
+        </div>
+        <button id="start" class="go" disabled>Empezar</button>
+        <div class="hint">El jugador 1 también puede elegir y empezar desde su teléfono.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <header class="topbar">
+    <div class="brand">SOPA <span>FIESTA</span></div>
+    <div id="g-cat" class="cat"></div>
+    <div id="g-timer" class="timer"></div>
+    <button id="endnow" class="small-btn" title="Terminar la partida">Terminar</button>
+  </header>
+  <main id="g-main" class="gmain">
+    <div id="g-boardwrap" class="boardwrap">
+      <div id="g-board" class="board"></div>
+      <div id="g-words" class="words"></div>
+    </div>
+    <div id="g-diffinfo" class="diffinfo hidden">
+      <div class="big-emoji">🧩</div>
+      <div>Cada jugador tiene <b>su propio tablero</b></div>
+      <div class="sub">con <b id="g-wcount"></b> palabras para encontrar</div>
+    </div>
+    <aside class="race">
+      <h3>Carrera</h3>
+      <ol id="g-race" class="racelist"></ol>
+      <div id="feed" class="feed"></div>
+    </aside>
+  </main>
+</section>
+
+<section id="end" class="overlay hidden">
+  <div class="panel">
+    <h2 id="e-title"></h2>
+    <div id="e-sub" class="esub"></div>
+    <ol id="e-rank" class="scores"></ol>
+    <div class="row">
+      <button id="again" class="go">Jugar otra vez</button>
+      <button id="tolobby" class="small-btn">Volver a la sala</button>
+      <button id="seeboard" class="small-btn">Ver tablero</button>
+    </div>
+    <div class="hint">El jugador 1 también puede continuar desde su teléfono.</div>
+  </div>
+</section>
+
+<button id="fs" class="fs" title="Pantalla completa">⛶</button>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>
