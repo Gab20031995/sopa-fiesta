@@ -1,5 +1,7 @@
 # 🔎 Sopa Fiesta
 
+https://gab20031995.github.io/sopa-fiesta/
+
 Sopa de letras en grupo: la **pantalla grande** (TV, proyector o laptop) muestra la carrera y cada jugador busca las palabras en **su teléfono**. **Sin límite de jugadores**: gana el primero que encuentre todas. Todo corre en el navegador, sin instalar nada.
 
 ## Cómo jugar
